@@ -1,0 +1,48 @@
+#include <iostream>   
+#include <cmath> 
+using namespace std;
+
+
+// Deklarasi fungsi (Function Prototype)
+double distancePoints(double x1, double y1, double x2, double y2);
+
+int main() {
+    double x1, y1, x2, y2;   // Deklarasi variabel untuk menyimpan koordinat titik pertama dan kedua
+
+    cout << "=== Program Menghitung Jarak antara Dua Titik ===" << endl;
+
+    // Meminta pengguna untuk memasukkan koordinat titik pertama
+    cout << "Masukkan koordinat titik pertama (x1 y1): ";
+    cin >> x1 >> y1;
+
+    // Meminta pengguna untuk memasukkan koordinat titik kedua
+    cout << "Masukkan koordinat titik kedua (x2 y2): ";
+    cin >> x2 >> y2;
+
+    // Memanggil fungsi distancePoints dengan mengirim nilai x1, y1, x2, y2
+    // Nilai hasil dari fungsi disimpan di variabel 'distance'
+    double distance = distancePoints(x1, y1, x2, y2);
+
+    // Menampilkan hasil perhitungan jarak ke layar
+    cout << "Jarak antara dua titik adalah: " << distance << endl;
+
+    return 0;  // Program selesai dijalankan
+}
+
+// ===========================
+// Definisi fungsi distancePoints
+// Fungsi ini menghitung jarak antara dua titik (x1, y1) dan (x2, y2)
+// menggunakan rumus jarak Euclidean:
+// d = √((x2 - x1)² + (y2 - y1)²)
+// ===========================
+double distancePoints(double x1, double y1, double x2, double y2) {
+    // Menghitung selisih koordinat sumbu x dan sumbu y
+    double dx = x2 - x1;
+    double dy = y2 - y1;
+
+    // Menghitung jarak menggunakan rumus Pythagoras
+    double d = sqrt(pow(dx, 2) + pow(dy, 2));
+
+    // Mengembalikan hasil jarak ke fungsi pemanggil (main)
+    return d;
+}
